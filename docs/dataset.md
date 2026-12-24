@@ -4,6 +4,8 @@ This is the contract between the pipeline and the app in `../pote`. A change her
 
 ## File format
 
+The app keeps the file in `../pote/src/adapters/foods.json`, and `python -m pote_data --release` puts it there. Nothing in the app reads it yet. Import it with `?url`, so Vite puts a hash in its name and the browser can cache it for a year.
+
 One JSON file, with arrays instead of objects so the column names are not repeated on every row. Each food is on its own line, so a diff in `../pote` shows exactly which foods changed.
 
 ```json
@@ -117,20 +119,22 @@ The swatch is the color of the food in the app. The dataset carries only the nam
 | `fish` | raw white fish, sardine |
 | `dairy` | milk, yogurt, white cheese, tofu, salt |
 
-A new swatch starts in the app's `src/ui/styles/tokens.css` and is then added here.
+A new swatch goes in the app's `src/ui/styles/tokens.css` and in `SWATCHES`, in `src/pote_data/curation.py`, and then in this table.
 
 ## Checks
 
 The build fails when:
 
 - an id is repeated, does not exist in the source files, or does not match its `source_name`;
-- `raw_id` points to a food that is not published or is not raw;
+- `raw_id` points to a food that is not published or is not raw, or is on a food that is not cooked;
 - `swatch`, `state` or `category` is not in the lists above;
+- a TACO food has a `category` in `foods.csv`;
 - a food has no `kcal`, protein, carbs or fat;
-- an id in the dataset that `../pote` uses today is missing from the new one.
+- a food has no name, or two foods have the same `name_pt`, because the user could not tell them apart.
 
-The build only reports foods whose `kcal` is far from 4 × protein + 4 × carbs + 9 × fat. It cannot fail on that: TACO uses specific factors for each food, and 121 of the 519 foods compared differ by more than 10%, mostly vegetables.
+With `--release`, it also fails when:
 
-## Not decided yet
+- an id in the dataset that `../pote` uses today is missing from the new one;
+- a swatch in the list above is not a color in the app's `tokens.css`.
 
-- Where the file goes inside `../pote`.
+The build only reports foods whose `kcal` is far from 4 × protein + 4 × carbs + 9 × fat, by more than 20 kcal and more than 20%. It cannot fail on that: TACO uses specific factors for each food, and 121 of the 519 foods compared differ by more than 10%, mostly vegetables.

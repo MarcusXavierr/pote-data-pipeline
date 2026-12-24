@@ -1,3 +1,4 @@
+-e .
 jupyterlab==4.7.0
 openpyxl==3.1.5
 pandas==3.1.2

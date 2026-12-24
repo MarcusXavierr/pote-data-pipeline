@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pote-data"
+version = "0.1.0"
+description = "Builds the food dataset for Pote"
+requires-python = ">=3.13"
+dependencies = ["openpyxl", "pandas"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest]
+testpaths = ["tests"]
