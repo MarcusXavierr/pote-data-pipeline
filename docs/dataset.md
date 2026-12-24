@@ -60,6 +60,8 @@ A food with null `kcal`, `protein_g`, `carb_g` or `fat_g` is not published. With
 
 "Tipo 2" white rice (`taco:5` and `taco:6`) has all four but is left out too. Its values are almost the same as "tipo 1", which is published as "Arroz branco".
 
+Boiled taro from the USDA (`usda:11519`) is left out: it has 142 kcal, against 97 in TACO's raw taro (`taco:126`). Boiling adds no calories, so it is probably another variety.
+
 ## USDA values
 
 | Value | Nutrient id |
@@ -97,25 +99,29 @@ Batch mode in the app weighs the raw food, because the water absorbed in cooking
 
 ## Swatches
 
-The swatch is the color of the food in the app. The dataset carries only the name, and the app turns it into `var(--food-<name>)`. Choose by how the food looks on the plate, not by its food group: carioca beans are `lentil`, black beans are `bean`. Every published food has one, so when nothing matches, use the closest color.
+The swatch is the color of the food in the app. The dataset carries only the name, and the app turns it into `var(--food-<name>)`. Choose by how the food looks on the plate, not by its food group: carioca beans are `lentil`, black beans are `coffee`. Raw and cooked meat can have different colors. Every published food has one, so when nothing matches, use the closest color.
 
 | Swatch | Foods |
 | --- | --- |
 | `rice` | rice, pasta, tapioca, couscous, potato |
-| `wheat` | bread, oats, granola, farofa |
-| `chicken` | chicken tenderloin, breast, thigh, turkey, cooked white fish such as tilapia |
+| `wheat` | bread, oats, granola, farofa, breaded or fried fish, poultry roasted with skin |
+| `chicken` | cooked chicken and turkey without skin, cooked pork loin, cooked white fish such as tilapia |
+| `raw-pink` | raw chicken, turkey and pork |
+| `butter` | butter, margarine, vegetable oils, banana, pineapple |
 | `yolk` | egg, corn, polenta |
-| `beef` | lean beef, ground beef, loin |
-| `bean` | black beans, coffee, cocoa |
-| `lentil` | carioca beans, lentils, chickpeas, nuts |
+| `beef` | beef, lamb, fried or grilled fresh sausage |
+| `red-bean` | red, purple and adzuki beans, liver, heart |
+| `bean` | chocolate, cocoa, dried fruit |
+| `coffee` | coffee, black beans, feijoada, soy sauce, cola, black olives |
+| `lentil` | carioca beans, lentils, chickpeas, nuts, pork shoulder roast |
 | `cured-meat` | sausage, calabresa, hot dog, ham, bacon, stroganoff, salmon, cooked shrimp |
 | `tomato` | tomato, strawberry, red bell pepper |
 | `beet` | beetroot, açaí, grape, eggplant |
 | `carrot` | carrot, orange, papaya |
-| `squash` | pumpkin, sweet potato, mango |
+| `squash` | pumpkin, sweet potato, mango, passion fruit, honey |
 | `greens` | broccoli, collard greens, spinach |
 | `sprout` | lettuce, cucumber, zucchini, green beans |
-| `avocado` | avocado, olive oil, olives |
+| `avocado` | avocado, olive oil, green olives |
 | `fish` | raw white fish, sardine |
 | `dairy` | milk, yogurt, white cheese, tofu, salt |
 
