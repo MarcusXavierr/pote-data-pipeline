@@ -48,6 +48,9 @@ def find_problems(curated: pd.DataFrame, source: pd.DataFrame) -> list[str]:
     report(curated[~curated["swatch"].isin(SWATCHES)], "unknown swatch")
     report(curated[~curated["state"].isin(STATES)], "unknown state")
 
+    padded = curated.apply(lambda column: column != column.str.strip()).any(axis=1)
+    report(curated[padded], "a cell starts or ends with a space")
+
     unnamed = (curated["name_pt"] == "") | (curated["name_en"] == "")
     report(curated[unnamed], "missing name")
     report(

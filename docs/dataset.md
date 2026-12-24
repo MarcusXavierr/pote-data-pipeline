@@ -130,7 +130,8 @@ The build fails when:
 - `swatch`, `state` or `category` is not in the lists above;
 - a TACO food has a `category` in `foods.csv`;
 - a food has no `kcal`, protein, carbs or fat;
-- a food has no name, or two foods have the same `name_pt`, because the user could not tell them apart.
+- a food has no name, or two foods have the same `name_pt`, because the user could not tell them apart;
+- a cell in `foods.csv` starts or ends with a space, which would hide a repeated name.
 
 With `--release`, it also fails when:
 

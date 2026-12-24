@@ -48,6 +48,7 @@ def test_good_rows_have_no_problems(curated, source):
         (0, {"name_en": ""}, "taco:1: missing name"),
         (0, {"name_pt": ""}, "taco:1: missing name"),
         (0, {"name_pt": "Arroz, cru"}, "taco:1: another food has the same name_pt"),
+        (0, {"name_pt": "Arroz, cru "}, "taco:1: a cell starts or ends with a space"),
         (0, {"raw_id": "taco:1"}, "taco:1: raw_id is not a published raw food"),
         (0, {"raw_id": "taco:3"}, "taco:1: raw_id is not a published raw food"),
         (2, {"raw_id": "taco:2"}, "usda:5: only a cooked food can have raw_id"),

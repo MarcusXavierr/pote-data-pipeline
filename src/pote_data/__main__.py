@@ -26,8 +26,8 @@ def main() -> int:
     if release:
         if not APP_TOKENS.exists():
             return fail([f"{APP_TOKENS} does not exist, so the app is not there"])
-        css = without_comments(APP_TOKENS.read_text(encoding="utf-8"))
-        missing = [name for name in SWATCHES if f"--food-{name}:" not in css]
+        colors = declared_colors(APP_TOKENS.read_text(encoding="utf-8"))
+        missing = [name for name in SWATCHES if name not in colors]
         if missing:
             return fail(
                 [f"{name}: {APP_TOKENS} has no such swatch" for name in missing]
@@ -61,8 +61,9 @@ def main() -> int:
     return 0
 
 
-def without_comments(css: str) -> str:
-    return re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
+def declared_colors(css: str) -> set[str]:
+    without_comments = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
+    return set(re.findall(r"(?<![\w-])--food-([\w-]+)\s*:", without_comments))
 
 
 def fail(problems: list[str]) -> int:

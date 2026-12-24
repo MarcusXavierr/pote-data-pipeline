@@ -185,11 +185,11 @@ def test_never_releases_without_an_id_the_app_uses(workspace):
 
 
 def test_never_releases_a_color_the_app_does_not_have(workspace):
-    # The variants of dairy are still there, but the color itself is commented out.
-    color = "--food-dairy: #aabbcc;"
-    workspace.tokens.write_text(
-        css(SWATCHES).replace(color, f"/* {color} */"), encoding="utf-8"
-    )
+    # Both names are still in the file, but neither color exists.
+    dairy, fish = "--food-dairy: #aabbcc;", "--food-fish: #aabbcc;"
+    tokens = css(SWATCHES).replace(dairy, f"/* {dairy} */")
+    tokens = tokens.replace(fish, fish.replace("--food", "--old-food"))
+    workspace.tokens.write_text(tokens, encoding="utf-8")
     workspace.app_foods.write_text("the one in use")
     workspace.curate(COOKED_RICE, RAW_RICE)
 
@@ -197,6 +197,7 @@ def test_never_releases_a_color_the_app_does_not_have(workspace):
 
     assert result.returncode == 1
     assert "dairy" in result.stderr
+    assert "fish" in result.stderr
     assert "rice" not in result.stderr
     assert workspace.app_foods.read_text() == "the one in use"
     assert not workspace.output.exists()
