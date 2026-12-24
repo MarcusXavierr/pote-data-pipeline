@@ -1,0 +1,41 @@
+id,source_name,name_pt,name_en,category,state,swatch,raw_id,aliases,note
+taco:1,"Arroz, integral, cozido","Arroz integral, cozido","Brown rice, cooked",,cooked,rice,taco:2,,
+taco:2,"Arroz, integral, cru","Arroz integral, cru","Brown rice, raw",,raw,rice,,,
+taco:3,"Arroz, tipo 1, cozido","Arroz branco, cozido","White rice, cooked",,cooked,rice,taco:4,agulhinha,
+taco:4,"Arroz, tipo 1, cru","Arroz branco, cru","White rice, raw",,raw,rice,,agulhinha,
+taco:53,"Pão, trigo, francês",Pão francês,French bread roll,,,wheat,,pãozinho|pão de sal|cacetinho,
+taco:88,"Batata, doce, cozida","Batata-doce, cozida","Sweet potato, boiled",,cooked,squash,taco:89,,
+taco:89,"Batata, doce, crua","Batata-doce, crua","Sweet potato, raw",,raw,squash,,,
+taco:115,"Couve, manteiga, crua","Couve, crua","Collard greens, raw",,raw,greens,,couve-manteiga|couve mineira,
+taco:116,"Couve, manteiga, refogada","Couve, refogada","Collard greens, sautéed",,cooked,greens,,couve-manteiga|couve mineira,"Sautéed in oil, so it has no raw_id."
+taco:129,"Mandioca, cozida","Mandioca, cozida","Cassava, boiled",,cooked,rice,taco:130,aipim|macaxeira,
+taco:130,"Mandioca, crua","Mandioca, crua","Cassava, raw",,raw,rice,,aipim|macaxeira,
+taco:237,"Mexerica, Murcote, crua","Mexerica murcote, crua","Murcott tangerine, raw",,raw,carrot,,tangerina|bergamota,
+taco:246,"Pinha, crua","Pinha, crua","Sugar apple, raw",,raw,rice,,ata|fruta-do-conde,
+taco:260,"Azeite, de oliva, extra virgem",Azeite de oliva extra virgem,Extra virgin olive oil,,,avocado,,azeite de oliveira,
+taco:316,"Salmão, sem pele, fresco, cru","Salmão sem pele, cru","Salmon without skin, raw",,raw,cured-meat,,,
+taco:317,"Salmão, sem pele, fresco, grelhado","Salmão sem pele, grelhado","Salmon without skin, grilled",,cooked,cured-meat,taco:316,,
+taco:376,"Carne, bovina, patinho, sem gordura, cru","Patinho sem gordura, cru","Beef knuckle without fat, raw",,raw,beef,,carne bovina|carne de boi,
+taco:377,"Carne, bovina, patinho, sem gordura, grelhado","Patinho sem gordura, grelhado","Beef knuckle without fat, grilled",,cooked,beef,taco:376,carne bovina|carne de boi,
+taco:409,"Frango, peito, sem pele, cru","Peito de frango sem pele, cru","Chicken breast without skin, raw",,raw,chicken,,filé de frango,
+taco:410,"Frango, peito, sem pele, grelhado","Peito de frango sem pele, grelhado","Chicken breast without skin, grilled",,cooked,chicken,taco:409,filé de frango,
+taco:463,"Queijo, mozarela",Queijo muçarela,Mozzarella cheese,,,dairy,,mussarela|mozarela|mozzarella,
+taco:471,"Café, infusão 10%",Café coado sem açúcar,Brewed coffee without sugar,,,bean,,cafezinho,
+taco:488,"Ovo, de galinha, inteiro, cozido/10minutos",Ovo cozido,Boiled egg,,cooked,yolk,taco:489,ovo de galinha,
+taco:489,"Ovo, de galinha, inteiro, cru",Ovo cru,Raw egg,,raw,yolk,,ovo de galinha,
+taco:517,"Sal, grosso",Sal grosso,Coarse salt,,,dairy,,,
+taco:537,Estrogonofe de carne,Estrogonofe de carne,Beef stroganoff,,cooked,cured-meat,,strogonoff|stroganoff,"TACO has no fiber for this dish."
+taco:540,L,Feijoada,Feijoada (black bean and pork stew),,cooked,bean,,,"Typo in the spreadsheet: the name is only ""L"". The PDF and the fatty acid sheet say Feijoada."
+taco:561,"Feijão, carioca, cozido","Feijão carioca, cozido","Carioca beans, cooked",,cooked,lentil,taco:562,carioquinha,
+taco:562,"Feijão, carioca, cru","Feijão carioca, cru","Carioca beans, raw",,raw,lentil,,carioquinha,
+taco:567,"Feijão, preto, cozido","Feijão preto, cozido","Black beans, cooked",,cooked,bean,taco:568,,
+taco:568,"Feijão, preto, cru","Feijão preto, cru","Black beans, raw",,raw,bean,,,
+taco:575,"Grão-de-bico, cru","Grão-de-bico, cru","Chickpeas, raw",,raw,lentil,,,
+usda:16057,"Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt","Grão-de-bico, cozido","Chickpeas, cooked",legumes,cooked,lentil,taco:575,,"TACO only has raw chickpeas, so this pair crosses the two sources."
+usda:20046,"Rice, white, long-grain, parboiled, enriched, dry","Arroz parboilizado, cru","Parboiled rice, raw",cereals,raw,rice,,,
+usda:20047,"Rice, white, long-grain, parboiled, enriched, cooked","Arroz parboilizado, cozido","Parboiled rice, cooked",cereals,cooked,rice,usda:20046,,
+usda:20052,"Rice, white, short-grain, enriched, uncooked","Arroz japonês, cru","Short-grain white rice, raw",cereals,raw,rice,,arroz de sushi|gohan,"The USDA says short-grain, not Japanese. I treated them as the same rice."
+usda:20053,"Rice, white, short-grain, enriched, cooked","Arroz japonês, cozido","Short-grain white rice, cooked",cereals,cooked,rice,usda:20052,arroz de sushi|gohan,"Plain rice, without the sugar and vinegar of sushi rice. The USDA has no fiber for it."
+usda:1077,"Milk, whole, 3.25% milkfat, with added vitamin D",Leite integral,Whole milk,dairy,,dairy,,leite de vaca,"TACO lists whole milk but has no values for it."
+usda:20035,"Quinoa, uncooked","Quinoa, crua","Quinoa, raw",cereals,raw,wheat,,quinua,
+usda:20137,"Quinoa, cooked","Quinoa, cozida","Quinoa, cooked",cereals,cooked,wheat,usda:20035,quinua,

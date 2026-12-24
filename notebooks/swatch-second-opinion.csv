@@ -1,0 +1,41 @@
+id,swatch,confidence,second_choice,reason
+taco:1,rice,high,,Binding example: arroz includes cooked brown rice.
+taco:2,rice,high,,Binding example: arroz includes raw brown rice.
+taco:3,rice,high,,Binding example: arroz includes cooked white rice.
+taco:4,rice,high,,Binding example: arroz includes raw white rice.
+taco:53,wheat,high,,Binding example: pão includes pão francês.
+taco:88,squash,high,,"Binding example: batata-doce, cooked."
+taco:89,squash,high,,"Binding example: batata-doce, raw."
+taco:115,greens,high,,"Binding example: couve, raw."
+taco:116,greens,high,,"Binding example: couve, sautéed."
+taco:129,rice,high,chicken,Boiled cassava has pale ivory flesh.
+taco:130,rice,high,dairy,Peeled raw cassava is white to ivory.
+taco:237,carrot,high,squash,The exposed segments are vivid orange.
+taco:246,rice,medium,dairy,Creamy white pulp dominates around the glossy dark seeds.
+taco:260,avocado,high,,Binding example: azeite includes extra virgin olive oil.
+taco:316,fish,high,,"Binding example: salmão, despite its pink-orange flesh."
+taco:317,fish,high,,"Binding example: salmão, despite its peach-colored grilled flesh."
+taco:376,beef,high,,"Binding example: patinho, raw."
+taco:377,beef,high,,"Binding example: patinho, grilled."
+taco:409,chicken,high,,"Binding example: peito, despite its raw pink color."
+taco:410,chicken,high,,"Binding example: peito, grilled."
+taco:463,rice,medium,chicken,Brazilian sliced muçarela is usually pale cream.
+taco:471,bean,high,,Binding example: café includes unsweetened brewed coffee.
+taco:488,yolk,high,,"Binding example: ovo, boiled."
+taco:489,yolk,high,,"Binding example: ovo, raw."
+taco:517,dairy,low,rice,Cool white comes closest to the translucent crystals.
+taco:537,cured-meat,high,,Binding example: strogonoff includes estrogonofe de carne.
+taco:540,bean,high,beef,Dark black-bean broth dominates the stew.
+taco:561,lentil,high,,"Binding example: feijão carioca, cooked."
+taco:562,lentil,high,,"Binding example: feijão carioca, raw."
+taco:567,bean,high,,"Binding example: feijão preto, cooked."
+taco:568,bean,high,,"Binding example: feijão preto, raw."
+taco:575,lentil,high,,"Binding example: grão-de-bico, raw."
+usda:16057,lentil,high,,"Binding example: grão-de-bico, cooked."
+usda:20046,rice,high,,"Binding example: arroz, despite the amber raw grains."
+usda:20047,rice,high,,Binding example: arroz includes cooked parboiled rice.
+usda:20052,rice,high,,Binding example: arroz includes raw Japanese short-grain rice.
+usda:20053,rice,high,,Binding example: arroz includes cooked Japanese short-grain rice.
+usda:1077,dairy,high,,Binding example: leite includes whole milk.
+usda:20035,wheat,medium,rice,Dry white quinoa seeds look sandy beige.
+usda:20137,rice,medium,wheat,Cooked white quinoa looks pale ivory and slightly translucent.
