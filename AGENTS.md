@@ -26,7 +26,7 @@ Run every command from the repository root:
 | Path                       | Holds                                                                   |
 | -------------------------- | ----------------------------------------------------------------------- |
 | `data/raw/`                | Source files exactly as downloaded, committed. Never edit them          |
-| `data/curated/foods.csv`   | One row per published food: names, category, state, swatch, raw food, aliases |
+| `data/curated/foods.csv`   | One row per published food: names, category, portion group, state, swatch, raw food, aliases |
 | `notebooks/`               | Experiments. The build never imports from here                          |
 | `src/pote_data/`           | The build: read, normalize, join with the curated files, check, export  |
 | `tests/`                   | Tests                                                                   |
@@ -56,6 +56,7 @@ An LLM drafts the rows in `data/curated/` and Marcus reviews them in the diff. T
 - Copy `source_name` from the source file, never from memory. It is what proves the id is right. Put any doubt in `note`.
 - Write `name_pt` the way people say it, with the preparation after a comma: "Peito de frango sem pele, grelhado", "Arroz branco, cozido". Do not copy TACO's inverted order ("Frango, peito, sem pele"). The app's search ranks foods by how early the word appears, so do not start with words people would not say.
 - `aliases` is one cell with names split by `|`, such as `aipim|macaxeira`. An alias is another name for the same food, never for a similar one. Foods made from the same ingredient repeat its aliases.
+- Fill `portion_group` only when the food differs from the default of its category. Choose by how people use the food in a lunchbox, with the rules in `docs/dataset.md`.
 - Pick the swatch from the list in `docs/dataset.md`. Never write a hex color: the app owns the colors.
 - The swatch names are kept by hand in two places: `SWATCHES` in `src/pote_data/curation.py` and `../pote/src/ui/styles/tokens.css`. When you add, rename or remove a color, change both, and the table in `docs/dataset.md`.
 - A published id is permanent, because saved lunchboxes point to it. Never remove, reuse or renumber one.

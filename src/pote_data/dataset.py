@@ -4,7 +4,7 @@ import json
 
 import pandas as pd
 
-from pote_data.curation import category_of
+from pote_data.curation import category_of, portion_group_of
 from pote_data.sources import GRAMS, NUTRIENTS
 
 FORMAT_VERSION = 1
@@ -24,6 +24,7 @@ COLUMNS = [
     "name_pt",
     "name_en",
     "category",
+    "portion_group",
     "state",
     "swatch",
     *NUTRIENTS,
@@ -34,9 +35,10 @@ COLUMNS = [
 
 def join_values(curated: pd.DataFrame, source: pd.DataFrame) -> pd.DataFrame:
     """The published foods with their values, in the order of the curated file."""
-    foods = curated.assign(category=category_of(curated, source)).merge(
-        source[["id", *NUTRIENTS]], on="id", validate="one_to_one"
-    )
+    foods = curated.assign(
+        category=category_of(curated, source),
+        portion_group=portion_group_of(curated, source),
+    ).merge(source[["id", *NUTRIENTS]], on="id", validate="one_to_one")
     foods["kcal"] = foods["kcal"].round().astype(int)
     foods[GRAMS] = foods[GRAMS].round(1)
     return foods

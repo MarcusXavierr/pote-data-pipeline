@@ -21,11 +21,11 @@ def source():
 def curated():
     return pd.DataFrame(
         [
-            ["taco:1", "Arroz, cozido", "Arroz, cozido", "Rice, cooked", "", "cooked", "rice", "taco:2", "agulhinha"],
-            ["taco:2", "Arroz, cru", "Arroz, cru", "Rice, raw", "", "raw", "rice", "", ""],
-            ["usda:5", "Quinoa, uncooked", "Quinoa, crua", "Quinoa, raw", "cereals", "raw", "wheat", "", ""],
+            ["taco:1", "Arroz, cozido", "Arroz, cozido", "Rice, cooked", "", "", "cooked", "rice", "taco:2", "agulhinha"],
+            ["taco:2", "Arroz, cru", "Arroz, cru", "Rice, raw", "", "", "raw", "rice", "", ""],
+            ["usda:5", "Quinoa, uncooked", "Quinoa, crua", "Quinoa, raw", "cereals", "", "raw", "wheat", "", ""],
         ],
-        columns=["id", "source_name", "name_pt", "name_en", "category", "state", "swatch", "raw_id", "aliases"],
+        columns=["id", "source_name", "name_pt", "name_en", "category", "portion_group", "state", "swatch", "raw_id", "aliases"],
     )  # fmt: skip
 
 
@@ -45,6 +45,9 @@ def test_good_rows_have_no_problems(curated, source):
         (2, {"category": ""}, "usda:5: unknown category"),
         (2, {"category": "grains"}, "usda:5: unknown category"),
         (0, {"category": "meats"}, "taco:1: the source already has the category, leave it empty"),
+        (0, {"portion_group": "carbs"}, "taco:1: unknown portion_group"),
+        (0, {"portion_group": "starch"}, "taco:1: portion_group is already the default of its category, leave it empty"),
+        (2, {"portion_group": "starch"}, "usda:5: portion_group is already the default of its category, leave it empty"),
         (0, {"name_en": ""}, "taco:1: missing name"),
         (0, {"name_pt": ""}, "taco:1: missing name"),
         (0, {"name_pt": "Arroz, cru"}, "taco:1: another food has the same name_pt"),

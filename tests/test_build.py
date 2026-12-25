@@ -15,21 +15,17 @@ from pote_data.curation import SWATCHES
 
 RAW = Path(__file__).parents[1] / "data/raw"
 
-HEADER = "id,source_name,name_pt,name_en,category,state,swatch,raw_id,aliases,note"
-COOKED_RICE = 'taco:3,"Arroz, tipo 1, cozido","Arroz branco, cozido","White rice, cooked",,cooked,rice,taco:4,agulhinha|arroz agulhinha,'
-RAW_RICE = 'taco:4,"Arroz, tipo 1, cru","Arroz branco, cru","White rice, raw",,raw,rice,,agulhinha,a doubt'
-OLIVE_OIL = 'taco:260,"Azeite, de oliva, extra virgem",Azeite de oliva extra virgem,Extra virgin olive oil,,,avocado,,,'
-CHICKEN_LIVER = 'taco:400,"Frango, fígado, cru","Fígado de frango, cru","Chicken liver, raw",,raw,beef,,,'
-QUINOA = 'usda:20035,"Quinoa, uncooked","Quinoa, crua","Quinoa, raw",cereals,raw,wheat,,quinua,'
-MILK = 'usda:1077,"Milk, whole, 3.25% milkfat, with added vitamin D",Leite integral,Whole milk,dairy,,dairy,,,'
-SHORT_GRAIN_RICE = 'usda:20053,"Rice, white, short-grain, enriched, cooked","Arroz japonês, cozido","Short-grain white rice, cooked",cereals,cooked,rice,,,'
-ORANGE_JUICE = (
-    'taco:209,"Laranja, baía, suco",Suco de laranja-baía,Navel orange juice,,,carrot,,,'
-)
-BAKING_POWDER = (
-    'taco:513,"Fermento em pó, químico",Fermento químico em pó,Baking powder,,,dairy,,,'
-)
-OATS = "usda:20038,Oats (Includes foods for USDA's Food Distribution Program),Aveia,Oats,cereals,raw,wheat,,,"
+HEADER = "id,source_name,name_pt,name_en,category,portion_group,state,swatch,raw_id,aliases,note"
+COOKED_RICE = 'taco:3,"Arroz, tipo 1, cozido","Arroz branco, cozido","White rice, cooked",,,cooked,rice,taco:4,agulhinha|arroz agulhinha,'
+RAW_RICE = 'taco:4,"Arroz, tipo 1, cru","Arroz branco, cru","White rice, raw",,,raw,rice,,agulhinha,a doubt'
+OLIVE_OIL = 'taco:260,"Azeite, de oliva, extra virgem",Azeite de oliva extra virgem,Extra virgin olive oil,,,,avocado,,,'
+CHICKEN_LIVER = 'taco:400,"Frango, fígado, cru","Fígado de frango, cru","Chicken liver, raw",,,raw,beef,,,'
+QUINOA = 'usda:20035,"Quinoa, uncooked","Quinoa, crua","Quinoa, raw",cereals,,raw,wheat,,quinua,'
+MILK = 'usda:1077,"Milk, whole, 3.25% milkfat, with added vitamin D",Leite integral,Whole milk,dairy,drink,,dairy,,,'
+SHORT_GRAIN_RICE = 'usda:20053,"Rice, white, short-grain, enriched, cooked","Arroz japonês, cozido","Short-grain white rice, cooked",cereals,,cooked,rice,,,'
+ORANGE_JUICE = 'taco:209,"Laranja, baía, suco",Suco de laranja-baía,Navel orange juice,,drink,,carrot,,,'
+BAKING_POWDER = 'taco:513,"Fermento em pó, químico",Fermento químico em pó,Baking powder,,,,dairy,,,'
+OATS = "usda:20038,Oats (Includes foods for USDA's Food Distribution Program),Aveia,Oats,cereals,,raw,wheat,,,"
 
 
 class Workspace:
@@ -95,18 +91,18 @@ def test_builds_the_file_the_app_reads(workspace):
     assert "NEPA/UNICAMP" in data["sources"]["taco"]
     assert "FoodData Central" in data["sources"]["usda"]
     assert data["cols"] == [
-        "id", "name_pt", "name_en", "category", "state", "swatch",
+        "id", "name_pt", "name_en", "category", "portion_group", "state", "swatch",
         "kcal", "protein_g", "carb_g", "fat_g", "fiber_g", "raw_id", "aliases",
     ]  # fmt: skip
     assert data["rows"][:6] == [
-        ["taco:3", "Arroz branco, cozido", "White rice, cooked", "cereals", "cooked", "rice", 128, 2.5, 28.1, 0.2, 1.6, "taco:4", ["agulhinha", "arroz agulhinha"]],
-        ["taco:4", "Arroz branco, cru", "White rice, raw", "cereals", "raw", "rice", 358, 7.2, 78.8, 0.3, 1.6, None, ["agulhinha"]],
+        ["taco:3", "Arroz branco, cozido", "White rice, cooked", "cereals", "starch", "cooked", "rice", 128, 2.5, 28.1, 0.2, 1.6, "taco:4", ["agulhinha", "arroz agulhinha"]],
+        ["taco:4", "Arroz branco, cru", "White rice, raw", "cereals", "starch", "raw", "rice", 358, 7.2, 78.8, 0.3, 1.6, None, ["agulhinha"]],
         # Zero protein, carbs and fiber: "NA" in TACO is not unknown.
-        ["taco:260", "Azeite de oliva extra virgem", "Extra virgin olive oil", "fats", None, "avocado", 884, 0, 0, 100, 0, None, []],
-        ["usda:20035", "Quinoa, crua", "Quinoa, raw", "cereals", "raw", "wheat", 368, 14.1, 64.2, 6.1, 7.0, None, ["quinua"]],
-        ["usda:1077", "Leite integral", "Whole milk", "dairy", None, "dairy", 61, 3.2, 4.8, 3.2, 0, None, []],
+        ["taco:260", "Azeite de oliva extra virgem", "Extra virgin olive oil", "fats", "fat", None, "avocado", 884, 0, 0, 100, 0, None, []],
+        ["usda:20035", "Quinoa, crua", "Quinoa, raw", "cereals", "starch", "raw", "wheat", 368, 14.1, 64.2, 6.1, 7.0, None, ["quinua"]],
+        ["usda:1077", "Leite integral", "Whole milk", "dairy", "drink", None, "dairy", 61, 3.2, 4.8, 3.2, 0, None, []],
         # Zero fat and fiber: "Tr" in TACO is a trace.
-        ["taco:209", "Suco de laranja-baía", "Navel orange juice", "fruits", None, "carrot", 37, 0.7, 8.7, 0, 0, None, []],
+        ["taco:209", "Suco de laranja-baía", "Navel orange juice", "fruits", "drink", None, "carrot", 37, 0.7, 8.7, 0, 0, None, []],
     ]  # fmt: skip
 
     short_grain, oats, liver, baking_powder = [
@@ -115,6 +111,8 @@ def test_builds_the_file_the_app_reads(workspace):
     assert short_grain["fiber_g"] is None  # the USDA does not know it
     assert oats["fiber_g"] > 10  # only SR Legacy knows it
     assert liver["carb_g"] == 0  # -0.02 in TACO
+    assert liver["portion_group"] == "protein"
+    assert baking_powder["portion_group"] == "sauce"
     assert "-0.0" not in text  # equal to 0 in Python, but the app would show "-0"
 
     # Published, but reported: its calories are far from what the macros add up to.
@@ -132,8 +130,9 @@ def test_refuses_bad_curation_and_says_why(workspace):
         COOKED_RICE.replace("tipo 1", "tipo 2"),
         RAW_RICE.replace(",rice,", ",blue,"),
         SHORT_GRAIN_RICE.replace(",rice,,", ",rice,taco:3,"),
-        'taco:458,"Leite, de vaca, integral",Leite integral,Whole milk,,,dairy,,,',
-        'taco:472,"Cana, aguardente 1",Cachaça,Cachaça,,,dairy,,,',
+        'taco:458,"Leite, de vaca, integral",Leite integral,Whole milk,,,,dairy,,,',
+        'taco:472,"Cana, aguardente 1",Cachaça,Cachaça,,,,dairy,,,',
+        OLIVE_OIL.replace(",,,,avocado,", ",,oils,,avocado,"),
     )
 
     result = workspace.build()
@@ -145,6 +144,7 @@ def test_refuses_bad_curation_and_says_why(workspace):
         "usda:20053: raw_id is not a published raw food",
         "taco:458: missing calories or a macro",  # "*" in TACO
         "taco:472: missing calories or a macro",  # an empty cell
+        "taco:260: unknown portion_group",
     ]:
         assert problem in result.stderr.splitlines()
     assert workspace.output.read_text() == "the last good build"
